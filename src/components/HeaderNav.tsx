@@ -31,11 +31,11 @@ export const HeaderNav: React.FC = () => {
               Contact
             </Link>
           </li>
-          <li>
+          <li className="sm:hidden">
             <a
               target="_blank"
               rel="noreferrer"
-              className="link link-hover sm:hidden"
+              className="link link-hover"
               href="https://substack.com"
             >
               Substack ↗
