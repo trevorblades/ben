@@ -126,7 +126,7 @@
 }
 
 @utility label {
-  @apply mb-2 leading-none after:text-geraldine-400 group-has-required/label:after:content-['_*'];
+  @apply mb-2 leading-tight after:text-geraldine-400 group-has-required/label:after:content-['_*'];
 }
 
 @utility input {

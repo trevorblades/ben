@@ -1,10 +1,11 @@
 ---
-import { Font } from "astro:assets";
+import { Font, Image } from "astro:assets";
 import Footer from "~/components/Footer.astro";
 import Header from "~/components/Header.astro";
 import "~/styles/global.css";
 import { SEO, type SEOProps } from "astro-seo";
 import { $path } from "astro-typesafe-routes/path";
+import prefooterTop from "~/assets/images/prefooter-top.png";
 import PreFooter from "~/components/PreFooter.astro";
 
 type Props = SEOProps;
@@ -33,6 +34,11 @@ type Props = SEOProps;
       class="relative layout-container before:absolute before:inset-y-0 before:-left-px before:w-px before:bg-melanzane/10 after:absolute after:inset-y-0 after:-right-px after:w-px after:bg-melanzane/10"
     >
       <slot />
+      <Image
+        class="w-full"
+        src={prefooterTop}
+        alt="explorers gathered around a campfire"
+      />
     </main>
     <PreFooter />
     <Footer />

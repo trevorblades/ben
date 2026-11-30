@@ -1,5 +1,6 @@
 ---
 import Link from "astro-typesafe-routes/link";
+import servicesBg from "~/assets/images/services-bg.png";
 import Beem from "~/assets/logos/beem.svg";
 import Jane from "~/assets/logos/jane.svg";
 import Lululemon from "~/assets/logos/lululemon.svg";
@@ -15,7 +16,10 @@ import Layout from "~/layouts/Layout.astro";
 
 <Layout title="Services">
   <div
-    class="space-y-8 pt-12 pb-12 layout-gutter sm:space-y-12 sm:pt-16 sm:pb-16 md:space-y-16 md:pt-24 md:pb-20 lg:space-y-20 lg:pt-30"
+    class="space-y-8 bg-(image:--bg-image) bg-contain bg-top bg-no-repeat pt-12 pb-12 layout-gutter sm:space-y-12 sm:pt-16 sm:pb-16 md:space-y-16 md:pt-24 md:pb-20 lg:space-y-20 lg:pt-40"
+    style={{
+      "--bg-image": `url(${servicesBg.src})`,
+    }}
   >
     <div
       class="mx-auto max-w-3xl space-y-2 text-center sm:space-y-4 md:space-y-6 lg:space-y-8"
