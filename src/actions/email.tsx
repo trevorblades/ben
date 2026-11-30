@@ -10,14 +10,11 @@ export const email = {
   send: defineAction({
     accept: "form",
     input: z.object({
-      first: z.string(),
-      last: z.string(),
+      name: z.string(),
       email: z.email(),
-      phone: z.string(),
       company: z.string(),
       role: z.string(),
       service: z.string(),
-      source: z.string().optional(),
       mobile: z.string().optional(), // honeypot
     }),
     handler: async (input) => {
@@ -33,16 +30,10 @@ export const email = {
         react: (
           <Html lang="en">
             <Text>
-              <strong>First name:</strong> {input.first}
-            </Text>
-            <Text>
-              <strong>Last name:</strong> {input.last}
+              <strong>Name:</strong> {input.name}
             </Text>
             <Text>
               <strong>Email:</strong> {input.email}
-            </Text>
-            <Text>
-              <strong>Phone:</strong> {input.phone}
             </Text>
             <Text>
               <strong>Company:</strong> {input.company}
@@ -53,11 +44,6 @@ export const email = {
             <Text>
               <strong>What area do you need help with?:</strong> {input.service}
             </Text>
-            {input.source && (
-              <Text>
-                <strong>How did you hear about us?:</strong> {input.source}
-              </Text>
-            )}
           </Html>
         ),
       });

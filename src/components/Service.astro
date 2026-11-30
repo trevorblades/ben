@@ -1,12 +1,23 @@
 ---
+import Link from "astro-typesafe-routes/link";
+import type { RouteId } from "astro-typesafe-routes/path";
+
 type Props = {
   title: string;
+  learnMore?: RouteId;
 };
 ---
 
-<div class="space-y-2 rounded-xl bg-white p-4 md:space-y-4 md:p-6">
+<div
+  class="flex flex-col items-start gap-2 rounded-xl bg-white p-4 md:gap-4 md:p-6"
+>
   <h2 class="font-display text-xl md:text-2xl">{Astro.props.title}</h2>
   <p class="text-balance md:text-lg">
     <slot />
   </p>
+  {Astro.props.learnMore && (
+    <Link class="mt-auto btn-sm btn-secondary btn" to={Astro.props.learnMore}>
+      Learn more
+    </Link>
+  )}
 </div>

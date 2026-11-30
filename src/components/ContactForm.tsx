@@ -1,7 +1,6 @@
 import { type ActionReturnType, actions, isInputError } from "astro:actions";
 import { useState } from "react";
 import { Input } from "./Input";
-import { Select } from "./Select";
 
 export const ContactForm: React.FC = () => {
   const [result, setResult] =
@@ -36,31 +35,13 @@ export const ContactForm: React.FC = () => {
       }}
     >
       <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
-        <Input
-          required
-          label="First name"
-          name="first"
-          errors={inputError?.first}
-        />
-        <Input
-          required
-          label="Last name"
-          name="last"
-          errors={inputError?.last}
-        />
+        <Input required label="Name" name="name" errors={inputError?.name} />
         <Input
           required
           label="Email"
           type="email"
           name="email"
           errors={inputError?.email}
-        />
-        <Input
-          required
-          label="Phone"
-          type="tel"
-          name="phone"
-          errors={inputError?.phone}
         />
         <Input
           required
@@ -75,7 +56,15 @@ export const ContactForm: React.FC = () => {
           placeholder="Team lead, supervisor, manager, etc."
           errors={inputError?.role}
         />
-        <Select
+        <label className="group/label col-span-2">
+          <div className="label">What area do you need help with?</div>
+          <textarea
+            required
+            name="service"
+            className="min-h-24 resize-none py-2.5 input"
+          />
+        </label>
+        {/* <Select
           required
           label="What area do you need help with?"
           name="service"
@@ -89,8 +78,8 @@ export const ContactForm: React.FC = () => {
           <option>The Real Strategy</option>
           <option>Small Group Leader Development Program</option>
           <option>DEI</option>
-        </Select>
-        <Select label="How did you hear about us?" name="source">
+        </Select> */}
+        {/* <Select label="How did you hear about us?" name="source">
           <option value="">Select one...</option>
           <option>Google</option>
           <option>LinkedIn</option>
@@ -98,7 +87,7 @@ export const ContactForm: React.FC = () => {
           <option>Participated in one of our programs</option>
           <option>Social media</option>
           <option>Other</option>
-        </Select>
+        </Select> */}
         <input className="hidden" name="mobile" type="text" />
       </div>
       <button
