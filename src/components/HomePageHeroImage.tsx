@@ -1,36 +1,61 @@
+import type { ImageMetadata } from "astro";
 import { useEffect, useState } from "react";
-import hero from "~/assets/images/hero.png";
+import type { FixedLengthArray } from "type-fest";
 import heroBase from "~/assets/images/hero-base.png";
 import heroFloor from "~/assets/images/hero-floor.png";
 import heroHighlights from "~/assets/images/hero-highlights.png";
 import heroTorch from "~/assets/images/hero-torch.png";
 
 const FPS = 15;
+const TOTAL_FRAMES = 22;
 
-const TORCH_FRAMES = heroTorch.width / heroTorch.height;
-const TORCH_SEQUENCE = [0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3];
-const TORCH_TIMELINE = [...TORCH_SEQUENCE, ...TORCH_SEQUENCE].map(
-  (frame) => (frame / (TORCH_FRAMES - 1)) * 100,
+const createTimeline = (
+  image: ImageMetadata,
+  frames: FixedLengthArray<number, typeof TOTAL_FRAMES>,
+) => {
+  const divisor = image.width / image.height - 1;
+  return frames.map((frame) => (frame / divisor) * 100);
+};
+
+const TORCH_TIMELINE = createTimeline(
+  heroTorch,
+  [
+    0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3,
+    //
+    0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3,
+  ],
 );
 
-const FLOOR_TIMELINE = [
-  ...Array.from({ length: 11 }, () => 0),
-  ...Array.from({ length: 11 }, () => 100),
-];
+const FLOOR_TIMELINE = createTimeline(
+  heroFloor,
+  [
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    //
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  ],
+);
 
-const HIGHLIGHTS_FRAMES = heroHighlights.width / heroHighlights.height;
-const HIGHLIGHTS_TIMELINE = [
-  0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0,
-].map((frame) => (frame / (HIGHLIGHTS_FRAMES - 1)) * 100);
-
-const TIMELINE_LENGTH = Math.max(TORCH_TIMELINE.length, FLOOR_TIMELINE.length);
+const HIGHLIGHTS_TIMELINE = createTimeline(
+  heroHighlights,
+  [
+    0, 0, 0, 0,
+    //
+    1, 1, 1, 1,
+    //
+    2, 2, 2, 2, 2,
+    //
+    1, 1, 1, 1,
+    //
+    0, 0, 0, 0, 0,
+  ],
+);
 
 export const HomePageHeroImage: React.FC = () => {
   const [frame, setFrame] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFrame((prev) => (prev + 1) % TIMELINE_LENGTH);
+      setFrame((prev) => (prev + 1) % TOTAL_FRAMES);
     }, 1000 / FPS);
     return () => {
       clearInterval(interval);
