@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Link from "astro-typesafe-routes/link";
 import hero from "~/assets/images/hero.png";
+import { HomePageHeroImage } from "./HomePageHeroImage";
 ---
 
 <div class="relative z-0 grid-cols-10 sm:grid">
@@ -22,12 +23,8 @@ import hero from "~/assets/images/hero.png";
     >
   </div>
   <div
-    class="col-span-4 max-sm:absolute max-sm:inset-0 max-sm:mask-l-to-70% lg:col-span-5"
+    class="relative col-span-4 max-sm:absolute max-sm:inset-0 max-sm:mask-l-to-70% lg:col-span-5"
   >
-    <Image
-      src={hero}
-      alt="person exploring a cave with a torch"
-      class="size-full object-cover object-left"
-    />
+    <HomePageHeroImage client:load />
   </div>
 </div>
