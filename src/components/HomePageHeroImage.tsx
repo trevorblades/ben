@@ -1,61 +1,52 @@
-import type { ImageMetadata } from "astro";
+import { cn } from "cn";
 import { useEffect, useState } from "react";
 import type { FixedLengthArray } from "type-fest";
 import heroBase from "~/assets/images/hero-base.png";
-import heroFloor from "~/assets/images/hero-floor.png";
-import heroHighlights from "~/assets/images/hero-highlights.png";
-import heroTorch from "~/assets/images/hero-torch.png";
+import heroFloor1 from "~/assets/images/hero-floor-1.png";
+import heroFloor2 from "~/assets/images/hero-floor-2.png";
+import heroHighlights1 from "~/assets/images/hero-highlights-1.png";
+import heroHighlights2 from "~/assets/images/hero-highlights-2.png";
+import heroHighlights3 from "~/assets/images/hero-highlights-3.png";
+import heroTorch1 from "~/assets/images/hero-torch-1.png";
+import heroTorch2 from "~/assets/images/hero-torch-2.png";
+import heroTorch3 from "~/assets/images/hero-torch-3.png";
+import heroTorch4 from "~/assets/images/hero-torch-4.png";
 
 const FPS = 15;
-const TOTAL_FRAMES = 22;
 
-const createTimeline = (
-  image: ImageMetadata,
-  frames: FixedLengthArray<number, typeof TOTAL_FRAMES>,
-) => {
-  const divisor = image.width / image.height - 1;
-  return frames.map((frame) => (frame / divisor) * 100);
-};
+const timeline: FixedLengthArray<string, 3>[] = [
+  [heroTorch1.src, heroFloor1.src, heroHighlights1.src],
+  [heroTorch1.src, heroFloor1.src, heroHighlights1.src],
+  [heroTorch1.src, heroFloor1.src, heroHighlights1.src],
+  [heroTorch2.src, heroFloor1.src, heroHighlights1.src],
+  [heroTorch2.src, heroFloor1.src, heroHighlights2.src],
+  [heroTorch3.src, heroFloor1.src, heroHighlights2.src],
+  [heroTorch3.src, heroFloor1.src, heroHighlights2.src],
+  [heroTorch3.src, heroFloor1.src, heroHighlights2.src],
+  [heroTorch4.src, heroFloor1.src, heroHighlights3.src],
+  [heroTorch4.src, heroFloor1.src, heroHighlights3.src],
+  [heroTorch4.src, heroFloor1.src, heroHighlights3.src],
+  [heroTorch1.src, heroFloor2.src, heroHighlights3.src],
+  [heroTorch1.src, heroFloor2.src, heroHighlights3.src],
+  [heroTorch1.src, heroFloor2.src, heroHighlights2.src],
+  [heroTorch2.src, heroFloor2.src, heroHighlights2.src],
+  [heroTorch2.src, heroFloor2.src, heroHighlights2.src],
+  [heroTorch3.src, heroFloor2.src, heroHighlights2.src],
+  [heroTorch3.src, heroFloor2.src, heroHighlights1.src],
+  [heroTorch3.src, heroFloor2.src, heroHighlights1.src],
+  [heroTorch4.src, heroFloor2.src, heroHighlights1.src],
+  [heroTorch4.src, heroFloor2.src, heroHighlights1.src],
+  [heroTorch4.src, heroFloor2.src, heroHighlights1.src],
+];
 
-const TORCH_TIMELINE = createTimeline(
-  heroTorch,
-  [
-    0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3,
-    //
-    0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3,
-  ],
-);
-
-const FLOOR_TIMELINE = createTimeline(
-  heroFloor,
-  [
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    //
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  ],
-);
-
-const HIGHLIGHTS_TIMELINE = createTimeline(
-  heroHighlights,
-  [
-    0, 0, 0, 0,
-    //
-    1, 1, 1, 1,
-    //
-    2, 2, 2, 2, 2,
-    //
-    1, 1, 1, 1,
-    //
-    0, 0, 0, 0, 0,
-  ],
-);
+const images = [...new Set(timeline.flat())];
 
 export const HomePageHeroImage: React.FC = () => {
   const [frame, setFrame] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFrame((prev) => (prev + 1) % TOTAL_FRAMES);
+      setFrame((prev) => (prev + 1) % timeline.length);
     }, 1000 / FPS);
     return () => {
       clearInterval(interval);
@@ -63,38 +54,18 @@ export const HomePageHeroImage: React.FC = () => {
   }, []);
 
   return (
-    <>
-      <img
-        src={heroBase.src}
-        alt="person exploring a cave with a torch"
-        className="size-full object-cover object-left"
-      />
-      <div className="absolute inset-0 grid">
+    <div className="absolute inset-0 *:absolute *:inset-0 *:size-full *:object-cover *:object-left">
+      <img src={heroBase.src} alt="person exploring a cave with a torch" />
+      {images.map((image, index) => (
         <img
           aria-hidden
-          src={heroFloor.src}
-          className="col-start-1 row-start-1 size-full object-cover object-left"
-          style={{
-            objectPosition: `${FLOOR_TIMELINE[frame]}%`,
-          }}
+          key={index.toString()}
+          src={image}
+          className={cn({
+            "opacity-0": !timeline[frame]?.includes(image),
+          })}
         />
-        <img
-          aria-hidden
-          src={heroHighlights.src}
-          className="col-start-1 row-start-1 size-full object-cover"
-          style={{
-            objectPosition: `${HIGHLIGHTS_TIMELINE[frame]}%`,
-          }}
-        />
-        <img
-          aria-hidden
-          src={heroTorch.src}
-          className="col-start-1 row-start-1 size-full object-cover object-left"
-          style={{
-            objectPosition: `${TORCH_TIMELINE[frame]}%`,
-          }}
-        />
-      </div>
-    </>
+      ))}
+    </div>
   );
 };
