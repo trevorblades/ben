@@ -54,18 +54,22 @@ export const HomePageHeroImage: React.FC = () => {
   }, []);
 
   return (
-    <div className="*:absolute *:inset-0 *:size-full *:object-cover *:object-left">
-      <img src={heroBase.src} alt="person exploring a cave with a torch" />
+    <>
+      <img
+        src={heroBase.src}
+        alt="person exploring a cave with a torch"
+        className="absolute inset-0 size-full object-cover object-left"
+      />
       {images.map((image, index) => (
         <img
           aria-hidden
           key={index.toString()}
           src={image}
-          className={cn({
+          className={cn("absolute inset-0 size-full object-cover object-left", {
             "opacity-0": !timeline[frame]?.includes(image),
           })}
         />
       ))}
-    </div>
+    </>
   );
 };
