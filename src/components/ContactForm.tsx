@@ -66,7 +66,7 @@ export const ContactForm: React.FC = () => {
           <textarea
             required
             name="service"
-            className="min-h-24 resize-none py-2.5 input"
+            className="block min-h-24 resize-none py-2.5 input"
           />
         </label>
         <input className="hidden" name="mobile" type="text" />
