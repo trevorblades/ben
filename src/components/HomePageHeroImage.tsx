@@ -54,7 +54,7 @@ export const HomePageHeroImage: React.FC = () => {
   }, []);
 
   return (
-    <div className="absolute inset-0 *:absolute *:inset-0 *:size-full *:object-cover *:object-left">
+    <div className="*:absolute *:inset-0 *:size-full *:object-cover *:object-left">
       <img src={heroBase.src} alt="person exploring a cave with a torch" />
       {images.map((image, index) => (
         <img
