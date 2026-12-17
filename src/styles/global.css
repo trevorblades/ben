@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @layer base {
+  strong {
+    font-weight: var(--font-weight-medium);
+  }
+
   button {
     @variant not-disabled {
       cursor: pointer;
