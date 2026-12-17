@@ -1,11 +1,13 @@
 ---
 import Link from "astro-typesafe-routes/link";
 import Beem from "~/assets/logos/beem.svg";
+import HeyOrca from "~/assets/logos/hey-orca.svg";
 import Jane from "~/assets/logos/jane.svg";
 import Lululemon from "~/assets/logos/lululemon.svg";
 import Lush from "~/assets/logos/lush.svg";
 import PortOfVancouver from "~/assets/logos/port-of-vancouver.svg";
 import Shopify from "~/assets/logos/shopify.svg";
+import Suncor from "~/assets/logos/suncor.svg";
 import YVR from "~/assets/logos/yvr.svg";
 import { QuoteAuthor } from "~/components/QuoteAuthor";
 import Service from "~/components/Service.astro";
@@ -24,31 +26,44 @@ import Layout from "~/layouts/Layout.astro";
         Services
       </h1>
       <p class="text-base text-balance md:text-lg lg:text-xl">
-        Ben Miller has 8 years of experience in keynote and workshop
-        facilitation in leadership, personal and organisational resilience.
+        Ben Miller has worked with hundreds of leaders across a range of
+        industries and brings over 10 years of experience facilitating keynotes
+        and workshops on leadership, personal development and organizational
+        resilience.
       </p>
     </div>
     <div class="mx-auto flex max-w-5xl flex-col items-center gap-6 md:gap-8">
       <div class="grid gap-4 sm:grid-cols-2 md:gap-6">
         <Service title="Leadership Development">
           Bring leaders together to strengthen communication, collaboration, and
-          decision-making. Develop practical skills to navigate shared
-          challenges and lead with confidence.
+          decision-making. Develop essential leadership skills to navigate
+          shared challenges and lead with confidence. Build greater
+          self-awareness and discover new ways to strengthen your leadership and
+          support those around you.
         </Service>
-        <Service title="Brain-Based Coaching">
-          Discover how understanding the brain can support clearer thinking,
-          stronger habits, and more effective leadership. Build practical
-          strategies for focus, resilience, and decision-making.
+        <Service title="Leadership Coaching">
+          Explore how you think, lead and navigate challenges. Develop greater
+          self-awareness, strengthen habits and behaviours, and build practical
+          strategies to support your personal growth and effectiveness as a
+          leader.
         </Service>
         <Service learnMore="/" title="Mental Health & Leadership">
-          Discover how understanding the brain can support clearer thinking,
-          stronger habits, and more effective leadership. Build practical
-          strategies for focus, resilience, and decision-making.
+          Leadership and mental health are increasingly connected, with leaders
+          playing an important role in influencing the mental health and
+          well-being of their teams. Mental health can be a difficult topic to
+          navigate, but we can help make it easier. Develop greater awareness,
+          confidence and practical tools to support mental health within your
+          teams.
         </Service>
-        <Service title="Quad Tandem Workshop & Talk" learnMore="/">
-          Bring leaders together to strengthen communication, collaboration, and
-          decision-making. Develop practical skills to navigate shared
-          challenges and lead with confidence.
+        <Service learnMore="/" title="Quad Tandem Workshop & Talk">
+          An experience or talk that will leave your team with plenty of new
+          insights and takeaways. What can a four-person tandem bike teach you
+          about leadership? It turns out, quite a lot. As seen in the
+          documentary <em>ALL4ONE</em>, Ben and his teammates have ridden over
+          10,000 km together on an adventure they never imagined they'd be on.
+          Join for an engaging workshop or talk exploring the lessons in
+          leadership, teamwork and collaboration that can be learned from the
+          experience.
         </Service>
       </div>
       <Link to="/contact" class="btn-md btn-primary btn md:btn-lg">
@@ -68,9 +83,8 @@ import Layout from "~/layouts/Layout.astro";
       <PortOfVancouver />
       <Jane />
       <YVR />
-      <Beem />
       <!-- <Teck /> -->
-      <!-- <Suncor /> -->
+      <Suncor />
     </div>
   </div>
   <TestimonialCarousel
@@ -78,22 +92,24 @@ import Layout from "~/layouts/Layout.astro";
     testimonials={[
       {
         quote:
-          "We had a lunch-and-learn with WIRTH Hats for our entire department. Ben presented the inspiring story of how WIRTH Hats came to be and allowed time at the end for team members to ask questions. Everyone got a WIRTH Hat and the feedback was very positive.",
+          "Beem Credit Union was honoured to have Ben Miller speak to our staff about creating a culture of openness. The session was incredibly well attended and well received by colleagues. We  took away some really tangible actions that we can apply at work and in our personal lives to take charge of our own mental health and model positive behaviour for others. The impacts of this session are continuing to be seen in colleague interactions and will help us in our approach to mental health going forward.",
+        by: "Rachel Tuttle",
+        title: "Employee Experience Manager, Beem Credit Union",
+        logo: Beem.src,
+      },
+      {
+        quote:
+          "Ben brought so much heart to our all-company talk. Sharing the story of Wirth wasn't just a company pitch, it was a vulnerable, honest look at the friends he's lost to mental health struggles and the \"why\" behind everything he's building. You could feel the whole team lean in. It's rare that a partner moment turns into something that genuinely moves people, but that's exactly what happened.",
+        by: "Stephanie Crombie",
+        title: "Employee Experience Manager, HeyOrca",
+        logo: HeyOrca.src,
+      },
+      {
+        quote:
+          "We had a lunch-and-learn with Ben Miller for our entire department. Ben presented the inspiring story of how WIRTH Hats came to be and allowed time at the end for team members to ask questions. Everyone got a hat and the feedback was very positive.",
         by: "Johanna Molloy",
         title: "Brand Operations Manager, Lush Cosmetics",
         logo: Lush.src,
-      },
-      {
-        quote: "I love playing with Leon Draisaitl.",
-        by: "Connor McDavid",
-        title: "Center, Edmonton Oilers",
-        logo: YVR.src,
-      },
-      {
-        quote: "I love playing with Leon Draisaitl.",
-        by: "Connor McDavid",
-        title: "Center, Edmonton Oilers",
-        logo: YVR.src,
       },
     ]}
   />
@@ -101,12 +117,10 @@ import Layout from "~/layouts/Layout.astro";
     class="mx-auto max-w-5xl space-y-4 py-12 text-center layout-gutter sm:py-16 md:space-y-6 md:py-24 lg:py-30"
   >
     <p class="text-xl leading-normal sm:text-2xl md:text-3xl lg:text-4xl">
-      “Ben presented the inspiring story of how WIRTH Hats came to be and
-      allowed time at the end for team members to ask questions.”
+      “Ben was great! He was honest, authentic, and his stories really resonated
+      with me. Ben has a natural ability to capture everyone's attention and
+      keep people engaged whenever he speaks.”
     </p>
-    <QuoteAuthor
-      name="Johanna Molloy"
-      title="Brand Operations Manager, Lush Cosmetics"
-    />
+    <QuoteAuthor name="Leadership Program Participant" title="August 2025" />
   </div>
 </Layout>
