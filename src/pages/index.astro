@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
+import Link from "astro-typesafe-routes/link";
 import ben from "~/assets/images/ben.jpg";
 import quadTandem from "~/assets/images/quad-tandem.jpg";
 import wirthHats from "~/assets/images/wirth-hats.jpg";
-import { CredentialsGrid } from "~/components/CredentialsGrid";
 import HomePageHero from "~/components/HomePageHero.astro";
 import OtherWork from "~/components/OtherWork.astro";
 import Layout from "~/layouts/Layout.astro";
@@ -26,52 +26,70 @@ import Layout from "~/layouts/Layout.astro";
       </svg>
     </div>
     <div
-      class="col-span-3 space-y-4 bg-white py-12 layout-gutter sm:py-16 md:space-y-6 md:py-24 lg:py-30"
+      class="col-span-3 space-y-6 bg-white py-12 layout-gutter sm:py-16 md:space-y-8 md:py-24 lg:py-30"
     >
-      <h2 class="font-display text-sm uppercase md:text-base">About Ben</h2>
-      <p class="text-base text-balance md:text-lg lg:text-xl">
-        Ben has led leadership and team development workshops across a variety
-        of countries and industries, including Canada, the US, Germany and
-        Denmark. Known for his engaging facilitation style, curiosity and
-        passion for learning, Ben brings a unique blend of business experience,
-        creativity and leadership development to his work.
-      </p>
       <div class="space-y-4">
-        <h3 class="font-display text-sm uppercase md:text-base">Education</h3>
-        <div class="space-y-2 text-lg">
+        <h2 class="font-display text-sm uppercase md:text-base">About Ben</h2>
+        <div class="space-y-2 text-base text-balance md:space-y-4 md:text-lg">
           <p>
-            <strong
-              >Master's degree: Organizational Innovation and Entrepreneurship
-              Program</strong
-            ><br>
-            Copenhagen's Business School
+            Ben has led leadership and team development workshops across a
+            variety of countries and industries, including Canada, the US,
+            Germany and Denmark. Known for his engaging facilitation style,
+            curiosity and passion for learning, Ben brings a unique blend of
+            business experience, creativity and leadership development to his
+            work.
           </p>
           <p>
-            <strong
-              >Certificate of Specialization in Leadership and
-              Management</strong
-            ><br>
-            Harvard Business School
-          </p>
-          <p>
-            <strong
-              >Credential of Leadership, Impact and Management in
-              Business</strong
-            ><br>
-            Harvard Business School
+            <Link class="link link-not-hover" to="/about">Read more →</Link>
           </p>
         </div>
       </div>
-      <CredentialsGrid
-        credentials={{
-          "EQi 2.0": "Emotional Quotient-Inventory",
-          "Foundations of Neuroleadership": "Certificate",
-          NLI: "Brain-Based Coaching Certificate",
-          "International Coaching Federation": "Associate Certified Coach",
-          "Mental Health and Substance Abuse": "Micro Certificate",
-          "Mental Health First Aid": "Certification",
-        }}
-      />
+      <div
+        class="grid gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-1 md:gap-y-8 lg:grid-cols-2"
+      >
+        <div class="space-y-4">
+          <h3 class="font-display text-sm uppercase md:text-base">Education</h3>
+          <ul class="space-y-2">
+            <li>
+              <strong
+                >Master's degree: Organizational Innovation and Entrepreneurship
+                Program</strong
+              ><br>
+              Copenhagen's Business School
+            </li>
+            <li>
+              <strong
+                >Certificate of Specialization in Leadership and
+                Management</strong
+              ><br>
+              Harvard Business School
+            </li>
+            <li>
+              <strong
+                >Credential of Leadership, Impact and Management in
+                Business</strong
+              ><br>
+              Harvard Business School
+            </li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h3 class="font-display text-sm uppercase md:text-base">
+            Credentials
+          </h3>
+          <ul class="space-y-2">
+            <li>EQi 2.0 (Emotional Quotient-Inventory)</li>
+            <li>Certificate in the Foundations of Neuroleadership</li>
+            <li>NLI Brain-Based Coaching Certificate</li>
+            <li>
+              International Coaching Federation (ICF) Associate Certified Coach
+              (ACC)
+            </li>
+            <li>Micro Certificate in Mental Health and Substance Abuse</li>
+            <li>Mental Health First Aid</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
   <div class="space-y-6 py-12 layout-gutter sm:py-16 md:space-y-8 md:py-20">
